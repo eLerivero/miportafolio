@@ -1,0 +1,215 @@
+export type ProjectCategory = 'institucional' | 'arquitectura' | 'saas' | 'producto';
+
+export interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: ProjectCategory;
+  categoryLabel: string;
+  featured: boolean;
+  repoUrl?: string;
+  badgeLabel?: string;
+  highlightMetric: string;
+  summary: string;
+  architecturePoints: string[];
+  stack: string[];
+}
+
+export const projectCategories: { id: 'all' | ProjectCategory; label: string }[] = [
+  { id: 'all', label: 'Todos' },
+  { id: 'institucional', label: 'Sector Marítimo & Institucional' },
+  { id: 'arquitectura', label: 'Arquitectura & APIs' },
+  { id: 'saas', label: 'SaaS & ERP' },
+  { id: 'producto', label: 'Apps & Mobile' },
+];
+
+export const projects: Project[] = [
+  {
+    id: 'avila-core',
+    title: 'Ávila Core — Inspecciones Navales',
+    subtitle: 'Plataforma de Gestión de Inspecciones Navales en Venezuela & Portal Único INEAWEB',
+    category: 'institucional',
+    categoryLabel: 'Sector Marítimo & Institucional',
+    featured: true,
+    repoUrl: 'https://github.com/eLerivero/avila-core',
+    highlightMetric: 'Inspecciones Navales SARC + DocsFlow FSM + Tiempo Real',
+    summary:
+      'Sistema institucional desarrollado en PHP 8.5 y Laravel 13 para la gestión integral de inspecciones navales en Venezuela (formato y escalas SARC FMT-INEA-SARC-001), integrado con catálogos marítimos SOLAS/RENAVE/SINEA y flujos documentales automatizados.',
+    architecturePoints: [
+      'Módulo especializado de Inspecciones Navales con bandeja de solicitudes, evaluación de inspectores N:M (SINEA), catálogos de buques/propietarios (RENAVE) y equipos de seguridad marítima SOLAS.',
+      'Motor de flujos de atención DocsFlow basado en Máquinas de Estados Finitos (FSM), notificaciones en tiempo real con Laravel Reverb y control granular RBAC con Spatie Permissions.',
+      'Integración directa vía API con el microservicio Expediente Digital Único (SSOT), auditoría modular inmutable, onboarding OTP, soporte PWA y pruebas automatizadas con Pest PHP 4.',
+    ],
+    stack: [
+      'PHP 8.5',
+      'Laravel 13',
+      'Laravel Reverb',
+      'Sanctum',
+      'PostgreSQL',
+      'Spatie RBAC',
+      'Alpine.js',
+      'Tailwind CSS',
+      'Pest PHP 4',
+    ],
+  },
+  {
+    id: 'intrainea',
+    title: 'IntraINEA — Intranet Institucional & OMI IMSAS',
+    subtitle: 'Plataforma Corporativa 100% Offline (Zero-CDN), AD Multidominio y Suite de Auditoría OMI',
+    category: 'institucional',
+    categoryLabel: 'Sector Marítimo & Institucional',
+    featured: true,
+    badgeLabel: 'Sistema Institucional · INEA',
+    highlightMetric: 'Zero-CDN · Suite OMI IMSAS (69 SAQ) + 5.7 ms DataTables',
+    summary:
+      'Intranet institucional del INEA diseñada bajo arquitectura 100% offline (cero CDNs externos) que centraliza correspondencia, talento humano, estructura organizativa, control de visitas QR y la Suite de Evaluación para la Auditoría OMI IMSAS.',
+    architecturePoints: [
+      'Autenticación híbrida passwordless/MFA (Cédula, WebAuthn, OTP y Active Directory multidominio) alineada con ISO/IEC 27001, con detección JIT de bajas AD y mapeo automático a gerencias.',
+      'Suite de Auditoría OMI IMSAS (Resolución A.1211) con Data Room de 69 casillas SAQ, evidencias con integridad SHA-256, motor multi-cuestionario y vistas previas híbridas de documentos Office.',
+      'Buzón ejecutivo de memorándums estilo Gmail, Organigrama Live recursivo, Talento Humano con Carnetización QR HMAC-SHA256 y consultas server-side optimizadas en PostgreSQL (/usuarios/datatable en 5.7 ms).',
+    ],
+    stack: [
+      'PHP 8.5',
+      'Laravel 13',
+      'PostgreSQL',
+      'Active Directory (LDAP)',
+      'WebAuthn',
+      'Livewire',
+      'Tailwind CSS',
+      'Vite (Zero-CDN)',
+    ],
+  },
+  {
+    id: 'digital-expedient-service',
+    title: 'Digital Expedient Service',
+    subtitle: 'Expediente Digital Único — Bóveda Criptográfica & Fuente Única de Verdad (SSOT)',
+    category: 'arquitectura',
+    categoryLabel: 'Arquitectura & APIs',
+    featured: true,
+    repoUrl: 'https://github.com/eLerivero/digital-expedient-service',
+    highlightMetric: '65–80% ahorro en storage · Blind Index HMAC-SHA256',
+    summary:
+      'Microservicio soberano de alta concurrencia concebido como Fuente Única de Verdad (SSOT) para el expediente digital único bajo normas ISO 15489-1 / ISO 23081, modelo Zero-Trust y protección estricta de datos PII.',
+    architecturePoints: [
+      'Deduplicación física de binarios mediante firmas SHA-256 y cifrado en reposo AES-256-GCM sobre S3/MinIO, logrando ahorros del 65–80% en almacenamiento.',
+      'Indexación ciega HMAC-SHA256 para búsquedas seguras sobre datos sensibles sin exponer texto plano, más autenticación dual (Sanctum M2M Bearer y 2FA OTP).',
+      'Interoperabilidad Pub/Sub con Webhooks firmados (X-Signature) hacia Ávila Core, centro SIEM/SOC Nivel 4 con modal forense JSON, OpenAPI 3.0 y despliegue híbrido con Docker y PgBouncer.',
+    ],
+    stack: [
+      'PHP 8.4',
+      'Laravel 13',
+      'React 19',
+      'TypeScript',
+      'Inertia.js v3',
+      'PostgreSQL 16',
+      'MinIO / S3',
+      'Redis',
+      'Docker',
+    ],
+  },
+  {
+    id: 'webserviceinea',
+    title: 'Orquestador API Gateway INEA',
+    subtitle: 'API Gateway Empresarial en DMZ para Interoperabilidad RENAVE, SAIME y SINEA',
+    category: 'arquitectura',
+    categoryLabel: 'Arquitectura & APIs',
+    featured: true,
+    badgeLabel: 'API Gateway DMZ · INEA',
+    highlightMetric: 'DMZ 7 Capas · Circuit Breaker + PgBouncer SCRAM-SHA-256',
+    summary:
+      'Orquestador central y API Gateway desplegado en zona DMZ bajo política de Cero Datos Reales en Reposo, diseñado para exponer de forma segura microservicios críticos de identidad y registros marítimos (RENAVE, SAIME 30M+ registros y SINEA/GEMAR).',
+    architecturePoints: [
+      'Resiliencia SRE de alta concurrencia con Circuit Breakers (closed/open/half-open), llaves de idempotencia SHA-256, probes /health/live y /ready, y pooling de conexiones con PgBouncer en modo transacción.',
+      'Defensa en profundidad de 7 capas: separación estricta de identidades web vs API JWT (HS256), matriz granular ACL, Cortafuegos Kill-Switch en milisegundos y Motor de Decepción (Honeypots).',
+      'Consola de gobierno en React 19 + TypeScript, documentación interactiva OpenAPI 3.1 (Scalar UI) y sistema de alertas SOC en tiempo real vía Telegram Bot API con jerarquía visual de severidad.',
+    ],
+    stack: [
+      'PHP 8.5',
+      'Laravel 13',
+      'React 19',
+      'TypeScript',
+      'Inertia.js',
+      'PostgreSQL',
+      'PgBouncer',
+      'JWT (HS256)',
+      'OpenAPI 3.1',
+    ],
+  },
+  {
+    id: 'cuadro-pos-erp',
+    title: 'CUADRÓ POS & ERP Enterprise (v2.5)',
+    subtitle: 'Mi Primer Proyecto SaaS — POS Multimoneda, Facturación Fiscal SENIAT y Multi-Tenant',
+    category: 'saas',
+    categoryLabel: 'SaaS & ERP',
+    featured: true,
+    repoUrl: 'https://github.com/eLerivero/cuadro',
+    highlightMetric: 'Primer SaaS Multi-Tenant · SENIAT 000102 + TuFiadito + KDS',
+    summary:
+      'Mi primer proyecto SaaS comercial diseñado y construido desde cero en PHP 8 MVC nativo y PostgreSQL (Zero-CDN y PWA instalable) para comercios minoristas, mayoristas y gastronomía en Venezuela y Latinoamérica.',
+    architecturePoints: [
+      'Arquitectura SaaS Multi-Tenant (TenantManager) con aislamiento estricto de bases de datos PostgreSQL por empresa, subdominios wildcard y panel de aprovisionamiento web/CLI.',
+      'Caja POS multimoneda (USD, EUR, Bs BCV) con venta rápida por peso fraccional, explosión BOM de combos, módulo gastronómico con carta digital QR y pantalla de cocina (KDS).',
+      'Facturación digital homologable SENIAT (Providencia 000102) cifrada con AES-256-GCM y cola offline, más motor financiero TuFiadito de créditos por cuotas, scoring crediticio y cobranza por WhatsApp.',
+    ],
+    stack: [
+      'PHP 8.2+ (MVC Nativo)',
+      'PostgreSQL 14–16',
+      'JavaScript ES6+',
+      'Tailwind CSS',
+      'PWA Offline-First',
+      'REST APIs',
+      'AES-256-GCM',
+    ],
+  },
+  {
+    id: 'calculave',
+    title: 'CalculaVE: Tasas y Porcentajes',
+    subtitle: 'Mi Primera App Android & PWA 100% Offline (En Revisión de Producción en Google Play)',
+    category: 'producto',
+    categoryLabel: 'Apps & Mobile',
+    featured: true,
+    repoUrl: 'https://github.com/eLerivero/calculave',
+    highlightMetric: 'Google Play: Solicitud de Producción en Revisión · com.elerivero.calculave',
+    summary:
+      'Mi primera aplicación móvil publicada bajo el paquete com.elerivero.calculave (actualmente en proceso de revisión para acceso a producción en Google Play Store tras completar la prueba cerrada). Utilidad financiera offline para tasas BCV (USD/EUR), USDT Binance P2P, IVA (16%) e IGTF (3%).',
+    architecturePoints: [
+      'Ciclo completo de publicación móvil: empaquetado nativo Android con Capacitor 7 (SDK 36), generación de AAB firmado, superación de prueba cerrada y solicitud de acceso a producción en Google Play Console.',
+      'Arquitectura Zero-CDN y 100% Offline-First con Service Worker para cálculos locales instantáneos, historial privado en dispositivo y copia rápida en bolívares lista para Pago Móvil.',
+      'Tema claro/oscuro sin parpadeos (Zero-FOUC), fondo animado en HTML5 Canvas e integración transparente de privacidad con Google AdMob y Google UMP (RGPD).',
+    ],
+    stack: [
+      'JavaScript ES6+',
+      'HTML5 / CSS3',
+      'PWA',
+      'Capacitor 7 (Android SDK 36)',
+      'Google Play / AdMob / UMP',
+      'Offline-First',
+    ],
+  },
+  {
+    id: 'sai-glpi',
+    title: 'SAI — Sistema de Atención Integral (GLPI 12)',
+    subtitle: 'Implementación Enterprise, Personalización ITIL y Hardening sobre Open Source GLPI',
+    category: 'institucional',
+    categoryLabel: 'Sector Marítimo & Institucional',
+    featured: false,
+    badgeLabel: 'Implementación Open Source · GLPI 12',
+    highlightMetric: '43 Entidades INEA · 721 Usuarios LDAP + 49 Categorías ITIL',
+    summary:
+      'Implementación, configuración avanzada y adaptación institucional de GLPI 12 (software libre ITSM) como mesa de servicios oficial del INEA, enfocada en gobernanza omnicanal, automatización ITIL y endurecimiento de seguridad.',
+    architecturePoints: [
+      'Modelado organizacional de 43 entidades (18 Capitanías de Puerto y 22 Oficinas/Gerencias) con sincronización Active Directory LDAP, 59 reglas de autorización y migración de 721 usuarios.',
+      'Diseño de catálogo oficial ITIL en 3 niveles (49 categorías) con auto-enrutamiento a grupos resolutores OTIC, creación de perfiles gerenciales y portal de autoservicio rediseñado.',
+      'Desarrollo de módulos complementarios (carga masiva de inventario por Excel/CSV y censo de personal sin equipo asignado) y auditoría de seguridad (HTTPS, WAF Apache, parches BOLA/IDOR/XSS).',
+    ],
+    stack: [
+      'GLPI 12 (Open Source)',
+      'PHP 8.3+',
+      'MariaDB / MySQL',
+      'Active Directory (LDAP)',
+      'ITIL / ITSM',
+      'Apache / HTTPS',
+      'CSS / JS Custom',
+    ],
+  },
+];

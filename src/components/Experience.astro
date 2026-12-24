@@ -1,0 +1,61 @@
+---
+import { experiences } from '../data/experience';
+---
+
+<section id="experiencia" class="border-t border-slate-200/80 bg-white/60 dark:border-slate-800/80 dark:bg-slate-900/30">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
+      Trayectoria Profesional
+    </p>
+    <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+      Experiencia Laboral
+    </h2>
+    <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+      Resultados medibles en plataformas empresariales, integraciones de comercio exterior (SAP / UNCTAD) y optimización de bases de datos.
+    </p>
+
+    <div class="mt-10 space-y-8">
+      {experiences.map((exp) => (
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900/70">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 sm:text-xl dark:text-white">
+                {exp.role}
+              </h3>
+              <p class="mt-0.5 text-sm font-semibold text-sky-700 dark:text-sky-400">
+                {exp.company}
+              </p>
+            </div>
+            <div class="shrink-0 sm:text-right">
+              <span class="inline-block rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                {exp.period}
+              </span>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{exp.location}</p>
+            </div>
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            {exp.summary}
+          </p>
+
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+            {exp.achievements.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-6 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 dark:border-slate-800">
+            {exp.technologies.map((tech) => (
+              <span class="rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

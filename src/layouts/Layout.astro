@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  isCvPage?: boolean;
+}
+
+const {
+  title = `${profile.name} — Desarrollador Full Stack (PHP/Laravel, React, PostgreSQL)`,
+  description = profile.subheadline,
+  isCvPage = false,
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.summary,
+  email: `mailto:${profile.email}`,
+  telephone: profile.phone,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Caracas',
+    addressCountry: 'VE',
+  },
+  sameAs: [profile.github, profile.linkedin],
+  knowsAbout: [
+    'PHP',
+    'Laravel',
+    'Symfony',
+    'PostgreSQL',
+    'React',
+    'TypeScript',
+    'Java Spring Boot',
+    'SOAP',
+    'SAP Integration',
+    'Docker',
+    'Software Architecture',
+    'Multi-Tenant SaaS',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {!isCvPage && (
+      <script is:inline>
+        (() => {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        })();
+      </script>
+    )}
+  </head>
+  <body class={isCvPage ? 'bg-slate-100 text-slate-900 min-h-screen' : 'min-h-screen flex flex-col'}>
+    <slot />
+  </body>
+</html>

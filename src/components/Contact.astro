@@ -1,0 +1,95 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="contacto" class="border-t border-slate-200/80 dark:border-slate-800/80">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-slate-200 bg-slate-900 p-8 text-white shadow-lg sm:p-10 dark:border-slate-800 dark:bg-slate-900/90">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+            Contacto Directo
+          </p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            ¿Buscas un Desarrollador Full Stack para tu equipo o proyecto?
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+            Disponible para posiciones remotas Full Stack / Backend (PHP/Laravel, PostgreSQL, React/TypeScript, Java Spring Boot) y consultoría en arquitectura de datos.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href={`mailto:${profile.email}`}
+              class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+            >
+              <span>Escribir correo</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email={profile.email}
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-800 cursor-pointer"
+            >
+              <span id="copy-email-label">Copiar {profile.email}</span>
+            </button>
+
+            <a
+              href="/cv"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-4 py-3 text-sm font-medium text-slate-200 transition hover:border-sky-400 hover:text-sky-300"
+            >
+              <span>Ver CV ATS</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-5 text-sm lg:col-span-5">
+          <div class="flex items-center justify-between gap-4 border-b border-slate-800/80 pb-3">
+            <span class="font-mono text-xs text-slate-400">Email</span>
+            <a href={`mailto:${profile.email}`} class="font-medium text-sky-400 hover:underline">
+              {profile.email}
+            </a>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-800/80 pb-3">
+            <span class="font-mono text-xs text-slate-400">Teléfono</span>
+            <a href={profile.phoneHref} class="font-medium text-slate-200 hover:text-sky-400">
+              {profile.phone}
+            </a>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-800/80 pb-3">
+            <span class="font-mono text-xs text-slate-400">GitHub</span>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" class="font-medium text-slate-200 hover:text-sky-400">
+              {profile.githubHandle} ↗
+            </a>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <span class="font-mono text-xs text-slate-400">LinkedIn</span>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="font-medium text-slate-200 hover:text-sky-400">
+              luis-rivero ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.getElementById('copy-email-btn')?.addEventListener('click', async (event) => {
+    const btn = event.currentTarget;
+    const email = btn.getAttribute('data-email');
+    const label = document.getElementById('copy-email-label');
+    if (!email || !label) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      const original = label.textContent;
+      label.textContent = '✓ Correo copiado';
+      setTimeout(() => {
+        label.textContent = original;
+      }, 2000);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>

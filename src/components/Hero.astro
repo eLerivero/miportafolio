@@ -1,0 +1,104 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="inicio" class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-500/10 via-transparent to-transparent dark:from-sky-500/15"></div>
+
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <!-- ATF: Identidad, disponibilidad, propuesta de valor y CTAs en el primer pantallazo -->
+    <div class="max-w-4xl">
+      <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+        </span>
+        <span>{profile.availability}</span>
+        <span class="text-slate-400 dark:text-slate-500">•</span>
+        <span class="text-slate-600 dark:text-slate-300">{profile.location}</span>
+      </div>
+
+      <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+        {profile.name}
+      </h1>
+
+      <p class="mt-2 font-mono text-sm font-medium text-sky-700 sm:text-base dark:text-sky-400">
+        {profile.role}
+      </p>
+
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+        {profile.subheadline}
+      </p>
+
+      <!-- CTAs directos para RRHH y Tech Leads -->
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a
+          href="/cv"
+          class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-600 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Ver / Descargar CV ATS</span>
+        </a>
+
+        <a
+          href="#proyectos"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-sky-500 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-300"
+        >
+          <span>Ver Proyectos Destacados</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100/80 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
+        >
+          <span>GitHub</span>
+        </a>
+
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100/80 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
+        >
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <!-- Stack principal escaneable -->
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        <span class="mr-1 font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Stack Core:
+        </span>
+        {profile.coreStack.map((tech) => (
+          <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Métricas de impacto comprobables -->
+    <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {profile.metrics.map((metric) => (
+        <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/70">
+          <div class="font-mono text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-sky-400">
+            {metric.value}
+          </div>
+          <div class="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100">
+            {metric.label}
+          </div>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            {metric.detail}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

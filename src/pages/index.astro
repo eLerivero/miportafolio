@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+---
+
+<Layout>
+  <Header />
+  <main class="flex-1">
+    <Hero />
+    <Projects />
+    <Experience />
+    <Skills />
+    <Education />
+    <Contact />
+  </main>
+
+  <footer class="border-t border-slate-200/80 py-8 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <p>© {new Date().getFullYear()} {profile.name}. Construido con Astro 7 &amp; Tailwind CSS v4.</p>
+      <div class="flex items-center gap-4">
+        <a href="/cv" class="hover:text-sky-600 dark:hover:text-sky-400">CV Formato ATS</a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">GitHub</a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</Layout>
