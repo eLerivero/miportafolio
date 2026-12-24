@@ -49,7 +49,10 @@ const jsonLd = {
 <html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8fafc" id="meta-theme-color" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -73,18 +76,28 @@ const jsonLd = {
     {!isCvPage && (
       <script is:inline>
         (() => {
+          const applyTheme = (isDark) => {
+            document.documentElement.classList.toggle('dark', isDark);
+            const meta = document.getElementById('meta-theme-color');
+            if (meta) {
+              meta.setAttribute('content', isDark ? '#020617' : '#f8fafc');
+            }
+          };
+
           const stored = localStorage.getItem('theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (stored === 'dark' || (!stored && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
+          const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+          applyTheme(stored === 'dark' || (!stored && mediaQuery.matches));
+
+          mediaQuery.addEventListener('change', (e) => {
+            if (!localStorage.getItem('theme')) {
+              applyTheme(e.matches);
+            }
+          });
         })();
       </script>
     )}
   </head>
-  <body class={isCvPage ? 'bg-slate-100 text-slate-900 min-h-screen' : 'min-h-screen flex flex-col'}>
+  <body class={isCvPage ? 'bg-slate-100 text-slate-900 min-h-[100dvh]' : 'min-h-[100dvh] flex flex-col'}>
     <slot />
   </body>
 </html>

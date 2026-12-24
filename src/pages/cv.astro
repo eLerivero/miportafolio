@@ -14,11 +14,11 @@ const atsProjects = projects;
   isCvPage={true}
 >
   <!-- Barra superior solo visible en pantalla (oculta al imprimir PDF) -->
-  <div class="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+  <div class="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur pt-[env(safe-area-inset-top)]">
+    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2.5 px-4 py-3 sm:px-6">
       <a
         href="/"
-        class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-slate-900"
+        class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-slate-900"
       >
         <span aria-hidden="true">←</span>
         <span>Volver al Portafolio</span>
@@ -31,7 +31,7 @@ const atsProjects = projects;
         <button
           type="button"
           onclick="window.print()"
-          class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-sky-700 cursor-pointer"
+          class="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-slate-900 px-3.5 sm:px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-sky-700 cursor-pointer"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -45,8 +45,8 @@ const atsProjects = projects;
   </div>
 
   <!-- Hoja CV formato ATS (una sola columna, texto plano semántico) -->
-  <main class="mx-auto my-6 max-w-4xl px-4 sm:px-6 print:my-0 print:px-0">
-    <article class="ats-sheet rounded-xl border border-slate-200 bg-white p-8 shadow-sm sm:p-12 text-slate-900">
+  <main class="mx-auto my-4 sm:my-6 max-w-4xl px-3 sm:px-6 print:my-0 print:px-0">
+    <article class="ats-sheet rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-10 md:p-12 text-slate-900 break-words">
       <!-- Encabezado -->
       <header class="border-b border-slate-300 pb-4">
         <h1 class="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">

@@ -10,12 +10,34 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
     @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans selection:bg-sky-500/20 selection:text-sky-700 dark:selection:text-sky-300;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.75rem;
   }
 }
 
@@ -32,6 +54,7 @@
     color: #000000 !important;
     font-size: 10.5pt !important;
     line-height: 1.38 !important;
+    padding: 0 !important;
   }
 
   .no-print {
