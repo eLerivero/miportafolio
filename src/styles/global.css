@@ -41,19 +41,24 @@
   }
 }
 
+.ats-sheet {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
 /* ATS-friendly print styles for /cv */
 @media print {
   @page {
     size: letter;
-    margin: 0.5in 0.55in;
+    margin: 0.45in 0.5in;
   }
 
   html,
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 10.5pt !important;
-    line-height: 1.38 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 9.8pt !important;
+    line-height: 1.32 !important;
     padding: 0 !important;
   }
 
