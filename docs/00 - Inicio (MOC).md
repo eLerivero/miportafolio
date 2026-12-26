@@ -57,7 +57,7 @@ Análisis técnico de cada decisión de diseño, arquitectura, datos, estilos y 
 3. [[03 - Layout, SEO y Modo Oscuro Zero-FOUC|03 - Layout, SEO y Modo Oscuro Zero-FOUC]] — Metadatos Open Graph, JSON-LD `Schema.org/Person`, tipografías y prevención de parpadeo (*Zero-FOUC*).
 4. [[04 - Componentes e Interactividad|04 - Componentes e Interactividad]] — Desglose de los 7 componentes `.astro`, estrategia *Above The Fold (ATF)* y scripts ligeros en JavaScript nativo.
 5. [[05 - Pagina CV ATS y Estilos de Impresion|05 - Página CV ATS y Estilos de Impresión]] — Diseño de una sola columna compatible con sistemas ATS y reglas `@media print` para exportar a PDF.
-6. [[06 - Catalogo de Proyectos Integrados|06 - Catálogo de Proyectos Integrados]] — Resumen técnico de los 7 casos de estudio integrados tras analizar los repositorios reales (Ávila Core, IntraINEA, Digital Expedient Service, Orquestador API Gateway, CUADRÓ, CalculaVE y SAI/GLPI 12).
+6. [[06 - Catalogo de Proyectos Integrados|06 - Catálogo de Proyectos Integrados]] — Resumen técnico de los 7 casos de estudio integrados tras analizar los repositorios reales (Ávila Core, IntraINEA, Digital Expedient Service, NexCore Gateway, CUADRÓ, CalculaVE y SAI/GLPI 12).
 
 ---
 

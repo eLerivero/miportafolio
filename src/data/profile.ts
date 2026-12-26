@@ -31,7 +31,7 @@ export const profile: Profile = {
   subheadline:
     'Desarrollador Full Stack y Líder de Desarrollo con más de 5 años diseñando y escalando plataformas empresariales, API Gateways DMZ, microservicios criptográficos, SaaS Multi-Tenant y apps móviles en PHP (Laravel), React/TypeScript, Java Spring Boot y PostgreSQL.',
   summary:
-    'Desarrollador Full Stack y actual Jefe de División de Administración de Sistemas de Información & Comunicación y Líder de Desarrollo en el sector marítimo, con más de 5 años de experiencia diseñando, desarrollando y escalando sistemas de misión crítica para el sector marítimo, logístico, corporativo y comercial. Especializado en arquitectura backend con PHP 8.5 (Laravel 10–13), Java Spring Boot (SOAP/SAP/UNCTAD), interfaces modernas con React 19/TypeScript e Inertia.js, y optimización avanzada de PostgreSQL y PgBouncer (reducciones de hasta 40% en latencia y consultas en 5.7 ms). Experiencia comprobada en plataformas de inspecciones navales (Ávila Core), intranets Zero-CDN y auditoría OMI IMSAS (IntraINEA), bóvedas criptográficas SSOT Zero-Trust (SHA-256 / AES-256-GCM / HMAC), API Gateways DMZ de alta resiliencia, implementación enterprise de GLPI 12 (ITIL/LDAP), desarrollo de SaaS Multi-Tenant POS/ERP (CUADRÓ) y publicación de apps móviles Android/PWA (CalculaVE en revisión de producción en Google Play).',
+    'Desarrollador Full Stack y actual Jefe de División de Administración de Sistemas de Información & Comunicación y Líder de Desarrollo en el sector marítimo, con más de 5 años de experiencia diseñando, desarrollando y escalando sistemas de misión crítica para el sector marítimo, logístico, corporativo y comercial. Especializado en arquitectura backend con PHP 8.5 (Laravel 10–13), Java Spring Boot (SOAP/SAP/UNCTAD), interfaces modernas con React 19/TypeScript e Inertia.js, y optimización avanzada de PostgreSQL y PgBouncer (reducciones de hasta 40% en latencia y consultas en 5.7 ms). Experiencia comprobada en plataformas de inspecciones navales (Ávila Core), intranets Zero-CDN y auditoría OMI IMSAS (IntraINEA), bóvedas criptográficas SSOT Zero-Trust (SHA-256 / AES-256-GCM / HMAC), API Gateways White-Label con Proxy Universal (NexCore Gateway), implementación enterprise de GLPI 12 (ITIL/LDAP), desarrollo de SaaS Multi-Tenant POS/ERP (CUADRÓ) y publicación de apps móviles Android/PWA (CalculaVE en revisión de producción en Google Play).',
   location: 'Caracas, Venezuela (Disponible Remoto)',
   availability: 'Disponible para roles Senior Full Stack / Backend & Consultoría',
   phone: '+58 412-9609814',
@@ -59,7 +59,7 @@ export const profile: Profile = {
     {
       value: '30M+',
       label: 'Registros Interoperados',
-      detail: 'API Gateway DMZ (RENAVE, SAIME, SINEA) con PgBouncer',
+      detail: 'NexCore Gateway DMZ (RENAVE, SAIME, SINEA) con PgBouncer',
     },
   ],
   coreStack: [
