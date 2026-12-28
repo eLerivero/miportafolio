@@ -5,6 +5,7 @@ export interface ExperienceItem {
   period: string;
   summary: string;
   achievements: string[];
+  atsAchievements?: string[];
   technologies: string[];
 }
 
@@ -18,6 +19,11 @@ export interface EducationItem {
 export interface CertificationItem {
   title: string;
   issuer: string;
+}
+
+export interface LanguageItem {
+  name: string;
+  level: string;
 }
 
 export const experiences: ExperienceItem[] = [
@@ -34,6 +40,13 @@ export const experiences: ExperienceItem[] = [
       'Orquestador API Gateway DMZ (NexCore Gateway) & Expediente Digital Único SSOT (Laravel 13 / React 19 / PgBouncer / S3): Diseñé NexCore Gateway, plataforma White-Label con Proxy Inverso Universal, importador Postman/OpenAPI, WAF Zero-Trust, Circuit Breakers, PgBouncer SCRAM-SHA-256 y alertas SOC en Telegram para interoperar RENAVE/SAIME/SINEA, junto a la bóveda criptográfica SSOT con deduplicación SHA-256 y Blind Index HMAC-SHA256.',
       'Integración de Comercio Exterior y Ventanilla Única (Java Spring Boot / SOAP / UNCTAD / SAP): Diseñé e integré servicios web SOAP y RESTful bajo el ecosistema Asyhub de la UNCTAD conectados con sistemas corporativos SAP para servicios portuarios, avisos de arribo, alícuotas, pilotaje, remolque y atraque.',
       'Implementación ITSM/ITIL con GLPI 12 (SAI) & Optimización de Datos: Implementé y endurecí GLPI 12 para 43 entidades institucionales y 721 usuarios sincronizados vía LDAP con catálogo ITIL de 49 categorías y módulos a medida; además ejecuté auditorías de rendimiento en PostgreSQL/MySQL reduciendo hasta en un 40% la latencia de consultas.',
+    ],
+    atsAchievements: [
+      'Lideré el diseño y desarrollo de Ávila Core (PHP 8.5, Laravel 13, PostgreSQL) para inspecciones navales en Venezuela (escalas SARC, catálogos SOLAS/RENAVE/SINEA), motor DocsFlow FSM y notificaciones en tiempo real con Laravel Reverb.',
+      'Arquitecté IntraINEA, intranet corporativa 100% Zero-CDN con autenticación híbrida (WebAuthn, OTP y Active Directory ISO 27001), Suite de Auditoría OMI IMSAS (69 casillas SAQ con SHA-256) y consultas PostgreSQL optimizadas a 5.7 ms.',
+      'Diseñé NexCore Gateway, plataforma White-Label de API Gateway DMZ y Proxy Inverso Universal (WAF Zero-Trust, Circuit Breakers, PgBouncer SCRAM-SHA-256) para interoperar RENAVE, SAIME (30M+ registros) y SINEA, además de la bóveda Expediente Digital Único SSOT (65-80% de ahorro en storage).',
+      'Integré servicios web SOAP y RESTful con Java Spring Boot, SAP y el ecosistema Asyhub de la UNCTAD para operaciones portuarias, avisos de arribo, alícuotas, pilotaje y atraque.',
+      'Implementé y endurecí GLPI 12 (SAI) para 43 entidades y 721 usuarios LDAP con catálogo ITIL de 49 categorías, y ejecuté tuning SQL en PostgreSQL/MySQL reduciendo hasta en 40% la latencia de consultas.',
     ],
     technologies: [
       'PHP 8.5',
@@ -58,6 +71,10 @@ export const experiences: ExperienceItem[] = [
       'Diagnostiqué y resolví incidentes críticos de software, red y hardware para estaciones de trabajo corporativas, manteniendo una disponibilidad operativa superior al 98%.',
       'Gestioné el ciclo de vida de tickets y solicitudes de soporte mediante plataformas de helpdesk empresarial, cumpliendo consistentemente los SLAs.',
       'Coordiné con equipos interdisciplinarios la migración e instalación de software corporativo e impartí capacitaciones técnicas al personal.',
+    ],
+    atsAchievements: [
+      'Resolví incidentes críticos de software, red y hardware en estaciones corporativas, sosteniendo una disponibilidad operativa superior al 98%.',
+      'Gestioné tickets en helpdesk empresarial cumpliendo consistentemente los SLAs y lideré capacitaciones técnicas en migraciones de software.',
     ],
     technologies: ['Helpdesk / SLAs', 'Redes & Soporte L2', 'Linux / Windows', 'Continuidad Operativa'],
   },
@@ -85,4 +102,9 @@ export const certifications: CertificationItem[] = [
     title: 'Fundamentos de Arquitectura y Desarrollo de Software',
     issuer: 'Open Bootcamp',
   },
+];
+
+export const languages: LanguageItem[] = [
+  { name: 'Español', level: 'Nativo' },
+  { name: 'Inglés', level: 'Técnico (lectura de documentación técnica y APIs)' },
 ];

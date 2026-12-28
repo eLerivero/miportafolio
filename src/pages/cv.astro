@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { profile } from '../data/profile';
 import { skillGroups } from '../data/skills';
-import { experiences, education, certifications } from '../data/experience';
+import { experiences, education, certifications, languages } from '../data/experience';
 import { projects } from '../data/projects';
 
 const atsProjects = projects;
@@ -57,10 +57,11 @@ const atsProjects = projects;
         </p>
         <p class="mt-1.5 text-xs text-slate-800 leading-relaxed">
           {profile.location} | {profile.phone} |{' '}
-          <a href={`mailto:${profile.email}`} class="underline">{profile.email}</a> |{' '}
-          Portafolio: <a href="https://miportafolio-mu-three.vercel.app" class="underline">miportafolio-mu-three.vercel.app</a> |{' '}
-          GitHub: <a href={profile.github} class="underline">{profile.github.replace('https://', '')}</a> |{' '}
-          LinkedIn: <a href={profile.linkedin} class="underline">linkedin.com/in/luis-rivero-b88603241</a>
+          <a href={`mailto:${profile.email}`} class="underline">{profile.email}</a>
+          <br />
+          Portafolio: <a href="https://miportafolio-mu-three.vercel.app" class="underline">https://miportafolio-mu-three.vercel.app</a> |{' '}
+          GitHub: <a href={profile.github} class="underline">{profile.github}</a> |{' '}
+          LinkedIn: <a href={profile.linkedin} class="underline">{profile.linkedin}</a>
         </p>
       </header>
 
@@ -70,7 +71,7 @@ const atsProjects = projects;
           Resumen Profesional
         </h2>
         <p class="mt-2 text-sm leading-relaxed text-slate-800">
-          {profile.summary}
+          {profile.atsSummary}
         </p>
       </section>
 
@@ -104,7 +105,7 @@ const atsProjects = projects;
                 {exp.role} | {exp.period}
               </p>
               <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-snug text-slate-800">
-                {exp.achievements.map((item) => (
+                {(exp.atsAchievements ?? exp.achievements).map((item) => (
                   <li>{item}</li>
                 ))}
               </ul>
@@ -158,6 +159,21 @@ const atsProjects = projects;
             </li>
           ))}
         </ul>
+      </section>
+
+      <!-- Idiomas -->
+      <section class="mt-4">
+        <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wide text-slate-950">
+          Idiomas
+        </h2>
+        <p class="mt-2 text-sm text-slate-800">
+          {languages.map((lang, idx) => (
+            <>
+              <strong class="font-semibold text-slate-950">{lang.name}:</strong> {lang.level}
+              {idx < languages.length - 1 ? ' | ' : ''}
+            </>
+          ))}
+        </p>
       </section>
 
       <!-- Pie limpio solo para impresión PDF con la ruta de tu portafolio -->
