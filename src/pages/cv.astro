@@ -9,8 +9,8 @@ const atsProjects = projects;
 ---
 
 <Layout
-  title={`CV ATS — ${profile.name}`}
-  description={`Hoja de vida en formato ATS de ${profile.name} — ${profile.role}`}
+  title={`${profile.name} — CV`}
+  description={`Hoja de vida de ${profile.name} — ${profile.role}`}
   isCvPage={true}
 >
   <!-- Barra superior solo visible en pantalla (oculta al imprimir PDF) -->
@@ -159,6 +159,11 @@ const atsProjects = projects;
           ))}
         </ul>
       </section>
+
+      <!-- Pie limpio solo para impresión PDF con la ruta de tu portafolio -->
+      <footer class="hidden print:block mt-5 border-t border-slate-300 pt-2 text-center text-xs text-slate-800">
+        Portafolio Web: https://miportafolio-mu-three.vercel.app
+      </footer>
     </article>
   </main>
 </Layout>
