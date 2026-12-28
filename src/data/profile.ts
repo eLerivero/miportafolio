@@ -73,6 +73,6 @@ export const profile: Profile = {
     'TypeScript',
     'Java Spring Boot',
     'Docker',
-    'Capacitor / PWA',
+    'IA (Antigravity / Ollama)',
   ],
 };

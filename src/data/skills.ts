@@ -51,9 +51,13 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    category: 'DevOps, ITSM & Herramientas',
-    atsLabel: 'DevOps, ITSM & Herramientas',
+    category: 'IA en Desarrollo, DevOps & Herramientas',
+    atsLabel: 'IA en Desarrollo, DevOps y Herramientas',
     items: [
+      'Google Antigravity',
+      'Cursor',
+      'Laravel Boost',
+      'Ollama (LLMs Locales & Auditoría AppSec)',
       'Git & GitHub',
       'Docker & Docker Compose',
       'Nginx & Apache (SSL/WAF)',
@@ -67,6 +71,7 @@ export const skillGroups: SkillGroup[] = [
     category: 'Metodologías & Dominios',
     atsLabel: 'Metodologías & Dominios',
     items: [
+      'AI-Assisted Engineering & Code Reviews',
       'Agile / Scrum',
       'Clean Code & Auditoría AppSec (OWASP)',
       'Inspecciones Navales & Auditoría OMI IMSAS',
