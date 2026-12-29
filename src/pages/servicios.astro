@@ -1,0 +1,606 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profile } from '../data/profile';
+import { webPlans, securityPillars, serviceOfferings, serviceCategories } from '../data/services';
+
+const whatsappNumber = profile.phone.replace(/\D/g, '');
+---
+
+<Layout
+  title={`Servicios Web, Sistemas a Medida & Ciberseguridad — ${profile.name}`}
+  description="Creamos páginas web rápidas en Astro o el stack que necesites, sistemas empresariales a medida e implementaciones seguras con IA para testing y pruebas de vulnerabilidades."
+>
+  <!-- Header comercial limpio -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-slate-50/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90 pt-[env(safe-area-inset-top)]">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
+      <a
+        href="/"
+        class="inline-flex min-h-[44px] items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900 dark:text-white"
+        aria-label="Volver al portafolio principal"
+      >
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-sky-400 dark:bg-sky-500/15 dark:ring-1 dark:ring-sky-400/30">
+          LR
+        </span>
+        <span class="hidden min-[380px]:inline">{profile.shortName}</span>
+      </a>
+
+      <nav aria-label="Navegación de servicios" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#planes-web" class="transition hover:text-sky-600 dark:hover:text-sky-400">Páginas Web &amp; Precios</a>
+        <a href="#ia-ciberseguridad" class="transition hover:text-sky-600 dark:hover:text-sky-400">IA &amp; Ciberseguridad</a>
+        <a href="#catalogo" class="transition hover:text-sky-600 dark:hover:text-sky-400">Sistemas &amp; A Medida</a>
+        <a href="#cotizar" class="transition hover:text-sky-600 dark:hover:text-sky-400">Cotizar</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="services-theme-toggle"
+          type="button"
+          aria-label="Cambiar tema claro u oscuro"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white cursor-pointer"
+        >
+          <svg class="h-4 w-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="h-4 w-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="#cotizar"
+          class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-sky-600 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+        >
+          <span>Solicitar Cotización</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero comercial potente -->
+    <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-500/15 via-transparent to-transparent dark:from-sky-500/20"></div>
+
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div class="max-w-4xl">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-2xl sm:rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span>Páginas Web · Sistemas Empresariales a Medida · Ciberseguridad &amp; Testing con IA</span>
+          </div>
+
+          <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+            Construimos el sistema o página web que tu empresa necesita: rápido, escalable y blindado.
+          </h1>
+
+          <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+            No te limites a plantillas rígidas. Desarrollamos <strong>páginas web a precio competitivo de mercado</strong> (en <strong>Astro</strong> o el lenguaje que prefieras), implementamos <strong>sistemas empresariales probados</strong> y creamos <strong>software 100% a medida</strong> respaldado con <strong>IA para pruebas de vulnerabilidades, testing automatizado y ciberseguridad OWASP</strong>.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href="#planes-web"
+              class="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-600 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+            >
+              <span>Ver Precios de Páginas Web</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+
+            <a
+              href="#cotizar"
+              class="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-sky-500 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-300"
+            >
+              <span>Solicitar Proyecto a Medida</span>
+            </a>
+
+            <a
+              href="/"
+              class="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100/80 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
+            >
+              <span>← Portafolio Técnico</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Precios de Páginas Web (Precios de Mercado + Anti-WordPress) -->
+    <section id="planes-web" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-sky-500/25 bg-sky-500/5 p-5 sm:p-6 dark:border-sky-400/20 dark:bg-sky-500/10">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
+          Precios Transparentes de Mercado · Sin Ataduras
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          ¿Cansado de páginas en WordPress donde administrar tu contenido es complicado?
+        </h2>
+        <p class="mt-2.5 max-w-4xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          No te preocupes: <strong>diseñamos tu página web 100% a tu medida</strong>, con un <strong>administrador de contenido intuitivo</strong>, súper segura, robusta, veloz y escalable — construida en <strong>Astro</strong> o en el <strong>lenguaje de programación que prefieras</strong>, e incluyendo <strong>transferencia tecnológica y documentación completa paso a paso</strong>.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        {webPlans.map((plan) => (
+          <article
+            class:list={[
+              'flex flex-col justify-between rounded-2xl border p-6 shadow-xs transition',
+              plan.highlighted
+                ? 'border-sky-500 bg-white ring-1 ring-sky-500/30 shadow-md dark:border-sky-400 dark:bg-slate-900'
+                : 'border-slate-200/90 bg-white hover:border-sky-500/40 dark:border-slate-800 dark:bg-slate-900/70',
+            ]}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class:list={[
+                    'rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold',
+                    plan.highlighted
+                      ? 'bg-sky-500 text-slate-950'
+                      : 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
+                  ]}
+                >
+                  {plan.badge}
+                </span>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  {plan.priceNote}
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                {plan.name}
+              </h3>
+
+              <div class="mt-3 font-mono text-3xl font-extrabold tracking-tight text-slate-950 dark:text-sky-400">
+                {plan.price}
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                {plan.description}
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                {plan.features.map((feat) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-6 border-t border-slate-100 pt-4 dark:border-slate-800">
+              <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                Stack: {plan.stackNote}
+              </p>
+              <button
+                type="button"
+                data-select-service={`Página Web — ${plan.name} (${plan.price})`}
+                class:list={[
+                  'select-service-btn mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition cursor-pointer',
+                  plan.highlighted
+                    ? 'bg-sky-500 text-slate-950 hover:bg-sky-400'
+                    : 'bg-slate-900 text-white hover:bg-sky-600 dark:bg-slate-800 dark:text-white dark:hover:bg-sky-500 dark:hover:text-slate-950',
+                ]}
+              >
+                <span>Solicitar este plan</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Diferenciador Comercial: IA, Pruebas de Vulnerabilidades y Ciberseguridad -->
+    <section id="ia-ciberseguridad" class="border-t border-slate-200/80 bg-slate-900 py-14 text-white dark:border-slate-800/80 dark:bg-slate-900/70">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+            Ventaja Competitiva Real · Informe + Remediación + Documentación
+          </p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Testing Web, Pruebas de Fuerza Bruta con IA y Ciberseguridad Integral
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            No solo detectamos fallos: ejecutamos <strong>testing web y pruebas controladas de fuerza bruta con IA privada</strong>, te entregamos el <strong>informe completo</strong>, <strong>corregimos las vulnerabilidades</strong> directo en tu sistema y te dejamos la <strong>documentación y el procedimiento paso a paso</strong> con transferencia tecnológica.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          {securityPillars.map((pillar) => (
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-6">
+              <span class="inline-block rounded-md bg-sky-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-sky-400">
+                {pillar.code}
+              </span>
+              <h3 class="mt-3 text-base font-bold text-white">{pillar.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">{pillar.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de Sistemas y Proyectos a Medida -->
+    <section id="catalogo" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
+            Sistemas Empresariales &amp; Proyectos Personalizados
+          </p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+            Sistemas Listos o Desarrollo 100% a Medida
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+            ¿Buscas uno de estos sistemas o tienes una idea distinta? Solicita precio e implementación para cualquiera de estas soluciones o cuéntanos el proyecto exacto que tu empresa necesita.
+          </p>
+        </div>
+
+        <!-- Filtros -->
+        <div
+          class="flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Filtrar sistemas por categoría"
+        >
+          {serviceCategories.map((cat, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-service-filter={cat.id}
+              class:list={[
+                'service-filter-btn min-h-[40px] rounded-lg px-3 py-2 text-xs font-semibold transition cursor-pointer',
+                idx === 0
+                  ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
+                  : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700',
+              ]}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {serviceOfferings.map((service) => (
+          <article
+            data-service-category={service.category}
+            class="service-card flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition hover:border-sky-500/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-sky-400/40"
+          >
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-md bg-sky-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-sky-700 dark:text-sky-300">
+                  {service.categoryLabel}
+                </span>
+                <span class="rounded-md bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                  {service.pricingNote}
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                {service.title}
+              </h3>
+              <p class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+                {service.subtitle}
+              </p>
+
+              <p class="mt-2 text-xs font-medium text-sky-700 dark:text-sky-400">
+                Ideal para: {service.targetAudience}
+              </p>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                {service.summary}
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {service.deliveryModes.map((mode) => (
+                  <span class="rounded-full border border-sky-200/80 bg-sky-50/70 px-2.5 py-0.5 text-[11px] font-medium text-sky-800 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-300">
+                    {mode}
+                  </span>
+                ))}
+              </div>
+
+              <ul class="mt-4 space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                {service.deliverables.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-6 border-t border-slate-100 pt-4 dark:border-slate-800/80">
+              <div class="flex flex-wrap gap-1.5">
+                {service.stack.map((tech) => (
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div class="mt-4">
+                <button
+                  type="button"
+                  data-select-service={service.title}
+                  class="select-service-btn inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-sky-600 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 cursor-pointer"
+                >
+                  <span>Solicitar precio e implementación</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Solicitud de Cotización e Implementación -->
+    <section id="cotizar" class="border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="rounded-3xl border border-slate-200 bg-slate-900 p-6 text-white shadow-lg sm:p-10 dark:border-slate-800 dark:bg-slate-900/90">
+          <div class="grid gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+                Solicitar Cotización
+              </p>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Cuéntanos qué proyecto necesitas y recibe tu propuesta
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                Ya sea una página web en Astro, un sistema a medida en el lenguaje que elijas, una implementación lista o una auditoría de ciberseguridad con IA, envía tu solicitud en 1 clic por WhatsApp o correo.
+              </p>
+
+              <div class="mt-6 space-y-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-300">
+                <p><strong class="text-white">Atención directa:</strong> {profile.name}</p>
+                <p><strong class="text-white">WhatsApp / Teléfono:</strong> {profile.phone}</p>
+                <p><strong class="text-white">Correo:</strong> {profile.email}</p>
+                <p><strong class="text-white">Cobertura:</strong> Remoto (Venezuela, LATAM, EE. UU. y Europa)</p>
+              </div>
+            </div>
+
+            <div class="space-y-4 rounded-2xl border border-slate-800 bg-slate-950/70 p-5 sm:p-6 lg:col-span-7">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="quote-name" class="block text-xs font-semibold text-slate-300">
+                    Tu nombre o empresa
+                  </label>
+                  <input
+                    id="quote-name"
+                    type="text"
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="Ej. Carlos Gómez — Distribuidora ABC"
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="quote-system" class="block text-xs font-semibold text-slate-300">
+                    Servicio o sistema de interés
+                  </label>
+                  <select
+                    id="quote-system"
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  >
+                    <optgroup label="Páginas Web Profesionales">
+                      {webPlans.map((plan) => (
+                        <option value={`Página Web — ${plan.name} (${plan.price})`}>
+                          Página Web — {plan.name} ({plan.price})
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Sistemas, Ciberseguridad & A Medida">
+                      {serviceOfferings.map((service) => (
+                        <option value={service.title}>{service.title}</option>
+                      ))}
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="quote-stack" class="block text-xs font-semibold text-slate-300">
+                    Tecnología / lenguaje preferido
+                  </label>
+                  <select
+                    id="quote-stack"
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  >
+                    <option value="Recomiéndame el mejor stack (Astro / Laravel / React)">Recomiéndame el mejor stack</option>
+                    <option value="Astro + Tailwind CSS (Web ultra rápida)">Astro + Tailwind CSS</option>
+                    <option value="PHP / Laravel + PostgreSQL o MySQL">PHP / Laravel + PostgreSQL / MySQL</option>
+                    <option value="React / TypeScript">React / TypeScript</option>
+                    <option value="Java Spring Boot">Java Spring Boot</option>
+                    <option value="Otro lenguaje / stack específico">Otro (lo detallo abajo)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="quote-security" class="block text-xs font-semibold text-slate-300">
+                    ¿Incluir Ciberseguridad &amp; Testing con IA?
+                  </label>
+                  <select
+                    id="quote-security"
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  >
+                    <option value="Sí, incluir pruebas de vulnerabilidades OWASP y testing con IA">Sí, incluir pruebas OWASP + testing con IA</option>
+                    <option value="Solo auditoría de ciberseguridad para un sistema existente">Solo auditoría de ciberseguridad</option>
+                    <option value="Evaluarlo en la reunión inicial">Evaluarlo en la reunión inicial</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="quote-details" class="block text-xs font-semibold text-slate-300">
+                  Cuéntanos sobre tu proyecto o empresa (objetivos, funciones, usuarios o plazo)
+                </label>
+                <textarea
+                  id="quote-details"
+                  rows="3"
+                  maxlength="600"
+                  placeholder="Ej. Necesitamos una web corporativa en Astro con catálogo y además evaluar un sistema interno de gestión..."
+                  class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <button
+                  id="send-whatsapp-btn"
+                  type="button"
+                  data-wa={whatsappNumber}
+                  class="inline-flex min-h-[44px] w-full sm:w-auto flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 cursor-pointer"
+                >
+                  <span>Solicitar por WhatsApp</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+
+                <button
+                  id="send-email-btn"
+                  type="button"
+                  data-email={profile.email}
+                  class="inline-flex min-h-[44px] w-full sm:w-auto flex-1 items-center justify-center gap-2 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 cursor-pointer"
+                >
+                  <span>Enviar por Correo</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+
+                <button
+                  id="copy-quote-btn"
+                  type="button"
+                  class="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-xs font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-800 cursor-pointer"
+                >
+                  <span id="copy-quote-label">Copiar resumen</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200/80 py-8 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <p>© {new Date().getFullYear()} {profile.name} — Desarrollo Web, Sistemas a Medida &amp; Ciberseguridad.</p>
+      <div class="flex items-center gap-4">
+        <a href="/" class="hover:text-sky-600 dark:hover:text-sky-400">Portafolio</a>
+        <a href="/cv" class="hover:text-sky-600 dark:hover:text-sky-400">CV ATS</a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<script is:inline>
+  (() => {
+    document.getElementById('services-theme-toggle')?.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) {
+        meta.setAttribute('content', isDark ? '#020617' : '#f8fafc');
+      }
+    });
+
+    const filterButtons = document.querySelectorAll('.service-filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+    const activeClasses = ['bg-slate-900', 'text-white', 'dark:bg-sky-500', 'dark:text-slate-950'];
+    const inactiveClasses = [
+      'border',
+      'border-slate-200',
+      'bg-white',
+      'text-slate-600',
+      'hover:border-slate-300',
+      'hover:text-slate-900',
+      'dark:border-slate-800',
+      'dark:bg-slate-900',
+      'dark:text-slate-300',
+      'dark:hover:border-slate-700',
+    ];
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-service-filter');
+        filterButtons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          b.classList.remove(...activeClasses, ...inactiveClasses);
+          b.classList.add(...(isCurrent ? activeClasses : inactiveClasses));
+        });
+
+        serviceCards.forEach((card) => {
+          const cat = card.getAttribute('data-service-category');
+          const show = filter === 'all' || cat === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    const systemSelect = document.getElementById('quote-system');
+    document.querySelectorAll('.select-service-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedTitle = btn.getAttribute('data-select-service');
+        if (systemSelect && selectedTitle) {
+          systemSelect.value = selectedTitle;
+        }
+        document.getElementById('cotizar')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('quote-name')?.focus({ preventScroll: true });
+      });
+    });
+
+    const cleanLine = (val, maxLen) =>
+      String(val || '')
+        .replace(/[\u0000-\u001F\u007F]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLen);
+
+    const buildQuoteMessage = () => {
+      const name = cleanLine(document.getElementById('quote-name')?.value, 100) || 'No especificado';
+      const system = cleanLine(document.getElementById('quote-system')?.value, 120) || 'Proyecto a medida';
+      const stack = cleanLine(document.getElementById('quote-stack')?.value, 100) || 'A recomendar';
+      const security = cleanLine(document.getElementById('quote-security')?.value, 120) || 'Evaluar en reunión';
+      const details = cleanLine(document.getElementById('quote-details')?.value, 600) || 'Solicito información sobre precio y tiempos de entrega.';
+
+      return [
+        'Hola Luis, solicito cotización:',
+        `• Nombre / Empresa: ${name}`,
+        `• Servicio / Sistema: ${system}`,
+        `• Lenguaje / Stack: ${stack}`,
+        `• Ciberseguridad & Testing IA: ${security}`,
+        `• Detalles: ${details}`,
+      ].join('\n');
+    };
+
+    document.getElementById('send-whatsapp-btn')?.addEventListener('click', (event) => {
+      const wa = event.currentTarget.getAttribute('data-wa') || '';
+      if (!/^\d{8,15}$/.test(wa)) return;
+      const text = encodeURIComponent(buildQuoteMessage());
+      window.open(`https://wa.me/${wa}?text=${text}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('send-email-btn')?.addEventListener('click', (event) => {
+      const email = event.currentTarget.getAttribute('data-email') || '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+      const system = cleanLine(document.getElementById('quote-system')?.value, 120) || 'Proyecto a medida';
+      const subject = encodeURIComponent(`Cotización — ${system}`);
+      const body = encodeURIComponent(buildQuoteMessage());
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById('copy-quote-btn')?.addEventListener('click', async () => {
+      const label = document.getElementById('copy-quote-label');
+      if (!label) return;
+      try {
+        await navigator.clipboard.writeText(buildQuoteMessage());
+        const original = label.textContent;
+        label.textContent = '✓ Resumen copiado';
+        setTimeout(() => {
+          label.textContent = original;
+        }, 2000);
+      } catch {
+        label.textContent = 'Usa WhatsApp o Correo';
+      }
+    });
+  })();
+</script>

@@ -2,11 +2,12 @@
 import { profile } from '../data/profile';
 
 const navLinks = [
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#experiencia', label: 'Experiencia' },
-  { href: '#habilidades', label: 'Habilidades' },
-  { href: '#educacion', label: 'Formación' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '#proyectos', label: 'Proyectos', external: false },
+  { href: '#experiencia', label: 'Experiencia', external: false },
+  { href: '#habilidades', label: 'Habilidades', external: false },
+  { href: '#educacion', label: 'Formación', external: false },
+  { href: '#contacto', label: 'Contacto', external: false },
+  { href: '/servicios', label: 'Proyectos a Medida', external: true },
 ];
 ---
 
@@ -25,8 +26,17 @@ const navLinks = [
 
     <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
       {navLinks.map((link) => (
-        <a href={link.href} class="transition hover:text-sky-600 dark:hover:text-sky-400">
+        <a
+          href={link.href}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+          class:list={[
+            'transition hover:text-sky-600 dark:hover:text-sky-400',
+            link.external && 'font-semibold text-sky-700 dark:text-sky-400',
+          ]}
+        >
           {link.label}
+          {link.external && <span class="ml-0.5 text-xs" aria-hidden="true">↗</span>}
         </a>
       ))}
     </nav>
@@ -91,9 +101,17 @@ const navLinks = [
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="mobile-nav-link flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-200/70 hover:text-sky-700 dark:text-slate-200 dark:hover:bg-slate-800/80 dark:hover:text-sky-400"
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+          class:list={[
+            'mobile-nav-link flex min-h-[44px] items-center justify-between rounded-lg px-3 text-sm font-medium transition hover:bg-slate-200/70 hover:text-sky-700 dark:hover:bg-slate-800/80 dark:hover:text-sky-400',
+            link.external
+              ? 'font-semibold text-sky-700 dark:text-sky-400'
+              : 'text-slate-700 dark:text-slate-200',
+          ]}
         >
-          {link.label}
+          <span>{link.label}</span>
+          {link.external && <span class="text-xs" aria-hidden="true">↗</span>}
         </a>
       ))}
     </div>
