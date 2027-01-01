@@ -86,7 +86,7 @@ import { projects, projectCategories } from '../data/projects';
             ))}
           </div>
 
-          <div class="mt-4 flex items-center justify-between">
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
             {project.repoUrl ? (
               <a
                 href={project.repoUrl}
@@ -104,6 +104,18 @@ import { projects, projectCategories } from '../data/projects';
               <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
                 {project.badgeLabel ?? 'Laboratorio Técnico & Benchmark'}
               </span>
+            )}
+
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+              >
+                <span>{project.liveLabel ?? 'Ver demo'}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             )}
           </div>
         </div>

@@ -8,6 +8,8 @@ export interface Project {
   categoryLabel: string;
   featured: boolean;
   repoUrl?: string;
+  liveUrl?: string;
+  liveLabel?: string;
   badgeLabel?: string;
   highlightMetric: string;
   summary: string;
@@ -164,27 +166,29 @@ export const projects: Project[] = [
   },
   {
     id: 'calculave',
-    title: 'CalculaVE: Tasas y Porcentajes',
-    subtitle: 'Mi Primera App Android & PWA 100% Offline (En Revisión de Producción en Google Play)',
+    title: 'CalculaVE: Tasas y Porcentajes (v1.2.1)',
+    subtitle: 'App Financiera Fintech para Android & PWA 100% Offline (Disponible en Pruebas de Google Play)',
     category: 'producto',
     categoryLabel: 'Apps & Mobile',
     featured: true,
     repoUrl: 'https://github.com/eLerivero/calculave',
-    highlightMetric: 'Google Play: Solicitud de Producción en Revisión · com.elerivero.calculave',
+    liveUrl: 'https://play.google.com/apps/testing/com.elerivero.calculave',
+    liveLabel: 'Probar en Google Play',
+    highlightMetric: 'v1.2.1 en Google Play Testing · USDT P2P + In-App Updates',
     summary:
-      'Mi primera aplicación móvil publicada bajo el paquete com.elerivero.calculave (actualmente en proceso de revisión para acceso a producción en Google Play Store tras completar la prueba cerrada). Utilidad financiera offline para tasas BCV (USD/EUR), USDT Binance P2P, IVA (16%) e IGTF (3%).',
+      'Aplicación financiera Fintech y PWA (com.elerivero.calculave) 100% offline-first para Venezuela: cálculo instantáneo de tasas BCV (USD/EUR), USDT Binance P2P (compra/venta y brecha cambiaria), descuentos, IVA (16%) e IGTF (3%), disponible en el programa de pruebas de Google Play.',
     architecturePoints: [
-      'Ciclo completo de publicación móvil: empaquetado nativo Android con Capacitor 7 (SDK 36), generación de AAB firmado, superación de prueba cerrada y solicitud de acceso a producción en Google Play Console.',
-      'Arquitectura Zero-CDN y 100% Offline-First con Service Worker para cálculos locales instantáneos, historial privado en dispositivo y copia rápida en bolívares lista para Pago Móvil.',
-      'Tema claro/oscuro sin parpadeos (Zero-FOUC), fondo animado en HTML5 Canvas e integración transparente de privacidad con Google AdMob y Google UMP (RGPD).',
+      'Rediseño Fintech minimalista (v1.2.1) con iconografía SVG, modo claro/oscuro Zero-FOUC, Edge-to-Edge nativo en Android 7–16 y calculadora USDT P2P compra/venta con brecha y ahorro real.',
+      'Recibos en imagen PNG offline (HTML5 Canvas), envío directo a WhatsApp en 3 plantillas, copia en 1 toque para Pago Móvil/Binance P2P, guía interactiva de 5 pasos y caché inteligente con fallback.',
+      'Integración nativa con Capacitor 7 (SDK 36), Google Play In-App Updates & In-App Review, AdMob v7 + UMP (RGPD) y hardening Android (CSP estricta, HTTPS network_security_config, ProGuard/R8 y allowBackup=false).',
     ],
     stack: [
       'JavaScript ES6+',
-      'HTML5 / CSS3',
-      'PWA',
-      'Capacitor 7 (Android SDK 36)',
-      'Google Play / AdMob / UMP',
-      'Offline-First',
+      'HTML5 Canvas / SVG',
+      'PWA Offline-First',
+      'Capacitor 7 (SDK 36)',
+      'Google Play In-App Updates',
+      'AdMob v7 / UMP',
     ],
   },
   {
