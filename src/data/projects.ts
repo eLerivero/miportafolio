@@ -22,7 +22,7 @@ export const projectCategories: { id: 'all' | ProjectCategory; label: string }[]
   { id: 'institucional', label: 'Sector Marítimo & Institucional' },
   { id: 'arquitectura', label: 'Arquitectura & APIs' },
   { id: 'saas', label: 'SaaS & ERP' },
-  { id: 'producto', label: 'Apps & Mobile' },
+  { id: 'producto', label: 'Web, Apps & Mobile' },
 ];
 
 export const projects: Project[] = [
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     category: 'institucional',
     categoryLabel: 'Sector Marítimo & Institucional',
     featured: true,
-    repoUrl: 'https://github.com/eLerivero/avila-core',
+    badgeLabel: 'Repositorio Privado · Demo bajo solicitud',
     highlightMetric: 'Inspecciones Navales SARC + DocsFlow FSM + Tiempo Real',
     summary:
       'Sistema institucional desarrollado en PHP 8.5 y Laravel 13 para la gestión integral de inspecciones navales en Venezuela (formato y escalas SARC FMT-INEA-SARC-001), integrado con catálogos marítimos SOLAS/RENAVE/SINEA y flujos documentales automatizados.',
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     category: 'institucional',
     categoryLabel: 'Sector Marítimo & Institucional',
     featured: true,
-    badgeLabel: 'Sistema Institucional · INEA',
+    badgeLabel: 'Repositorio Privado · Sistema Institucional',
     highlightMetric: 'Zero-CDN · Suite OMI IMSAS (69 SAQ) + 5.7 ms DataTables',
     summary:
       'Intranet institucional del INEA diseñada bajo arquitectura 100% offline (cero CDNs externos) que centraliza correspondencia, talento humano, estructura organizativa, control de visitas QR y la Suite de Evaluación para la Auditoría OMI IMSAS.',
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     category: 'arquitectura',
     categoryLabel: 'Arquitectura & APIs',
     featured: true,
-    repoUrl: 'https://github.com/eLerivero/digital-expedient-service',
+    badgeLabel: 'Repositorio Privado · Demo bajo solicitud',
     highlightMetric: '65–80% ahorro en storage · Blind Index HMAC-SHA256',
     summary:
       'Microservicio soberano de alta concurrencia concebido como Fuente Única de Verdad (SSOT) para el expediente digital único bajo normas ISO 15489-1 / ISO 23081, modelo Zero-Trust y protección estricta de datos PII.',
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     category: 'arquitectura',
     categoryLabel: 'Arquitectura & APIs',
     featured: true,
-    repoUrl: 'https://github.com/eLerivero/NexCore',
+    badgeLabel: 'Repositorio Privado · Demo bajo solicitud',
     highlightMetric: 'White-Label · Proxy Universal + WAF Zero-Trust + PgBouncer',
     summary:
       'Plataforma comercial White-Label de API Gateway y Proxy Inverso Universal diseñada como punto único de gobierno en DMZ para unificar microservicios, bases de datos y APIs externas (RENAVE, SAIME 30M+ registros y SINEA) bajo configuración 100% parametrizada por entorno.',
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     category: 'saas',
     categoryLabel: 'SaaS & ERP',
     featured: true,
-    repoUrl: 'https://github.com/eLerivero/cuadro',
+    badgeLabel: 'Repositorio Privado · Producto Comercial',
     highlightMetric: 'Primer SaaS Multi-Tenant · SENIAT 000102 + TuFiadito + KDS',
     summary:
       'Mi primer proyecto SaaS comercial diseñado y construido desde cero en PHP 8 MVC nativo y PostgreSQL (Zero-CDN y PWA instalable) para comercios minoristas, mayoristas y gastronomía en Venezuela y Latinoamérica.',
@@ -169,12 +169,12 @@ export const projects: Project[] = [
     title: 'CalculaVE: Tasas y Porcentajes (v1.2.1)',
     subtitle: 'App Financiera Fintech para Android & PWA 100% Offline (Disponible en Pruebas de Google Play)',
     category: 'producto',
-    categoryLabel: 'Apps & Mobile',
+    categoryLabel: 'Web, Apps & Mobile',
     featured: true,
     repoUrl: 'https://github.com/eLerivero/calculave',
     liveUrl: 'https://play.google.com/apps/testing/com.elerivero.calculave',
     liveLabel: 'Probar en Google Play',
-    highlightMetric: 'v1.2.1 en Google Play Testing · USDT P2P + In-App Updates',
+    highlightMetric: 'Repo Público · v1.2.1 Google Play Testing + USDT P2P',
     summary:
       'Aplicación financiera Fintech y PWA (com.elerivero.calculave) 100% offline-first para Venezuela: cálculo instantáneo de tasas BCV (USD/EUR), USDT Binance P2P (compra/venta y brecha cambiaria), descuentos, IVA (16%) e IGTF (3%), disponible en el programa de pruebas de Google Play.',
     architecturePoints: [
@@ -192,13 +192,40 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'miportafolio-web',
+    title: 'Portafolio Técnico, CV ATS & Catálogo Web',
+    subtitle: 'Sitio Personal de Alto Rendimiento en Astro 7, Tailwind CSS v4 y Seguridad OWASP',
+    category: 'producto',
+    categoryLabel: 'Web, Apps & Mobile',
+    featured: true,
+    repoUrl: 'https://github.com/eLerivero/miportafolio',
+    liveUrl: 'https://miportafolio-mu-three.vercel.app',
+    liveLabel: 'Ver en vivo',
+    highlightMetric: 'Astro 7 SSG · CV ATS Imprimible + Cabeceras OWASP/CSP',
+    summary:
+      'Portafolio profesional y hoja de vida compatible con sistemas ATS construido con generación estática (SSG), arquitectura Single Source of Truth en TypeScript, sección comercial de servicios/cotizador y blindaje de cabeceras de seguridad en Vercel.',
+    architecturePoints: [
+      'Capa de datos tipada en TypeScript que alimenta simultáneamente el portafolio (/), la hoja de vida ATS imprimible a PDF (/cv) y el catálogo de servicios a medida (/servicios).',
+      'Soporte nativo Android e iOS (safe-area-inset, viewport-fit=cover, 100dvh, menú móvil accesible) y modo claro/oscuro sincronizado sin parpadeos (Zero-FOUC).',
+      'Blindaje de producción en Vercel con Content-Security-Policy estricta, HSTS preload, X-Frame-Options DENY, datos estructurados JSON-LD y documentación completa en Obsidian.',
+    ],
+    stack: [
+      'Astro 7',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'SEO JSON-LD',
+      'OWASP / CSP',
+      'Vercel CI/CD',
+    ],
+  },
+  {
     id: 'sai-glpi',
     title: 'SAI — Sistema de Atención Integral (GLPI 12)',
     subtitle: 'Implementación Enterprise, Personalización ITIL y Hardening sobre Open Source GLPI',
     category: 'institucional',
     categoryLabel: 'Sector Marítimo & Institucional',
     featured: false,
-    badgeLabel: 'Implementación Open Source · GLPI 12',
+    badgeLabel: 'Repositorio Privado · Implementación GLPI 12',
     highlightMetric: '43 Entidades INEA · 721 Usuarios LDAP + 49 Categorías ITIL',
     summary:
       'Implementación, configuración avanzada y adaptación institucional de GLPI 12 (software libre ITSM) como mesa de servicios oficial del INEA, enfocada en gobernanza omnicanal, automatización ITIL y endurecimiento de seguridad.',

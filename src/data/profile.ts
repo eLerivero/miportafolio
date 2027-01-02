@@ -36,7 +36,7 @@ export const profile: Profile = {
   atsSummary:
     'Desarrollador Full Stack y Líder de Desarrollo con más de 5 años de experiencia diseñando y escalando sistemas de misión crítica para el sector marítimo, logístico y comercial. Especializado en PHP 8.5 (Laravel 10–13), React 19, TypeScript, Java Spring Boot (SOAP/SAP/UNCTAD) y optimización avanzada de PostgreSQL y PgBouncer (hasta 40% menos latencia y consultas en 5.7 ms). Experiencia comprobada liderando arquitecturas Zero-Trust, API Gateways DMZ, plataformas SaaS Multi-Tenant, apps móviles Android/PWA e implementaciones ITSM con GLPI 12.',
   location: 'Caracas, Venezuela (Disponible Remoto)',
-  availability: 'Disponible para roles Senior Full Stack / Backend & Consultoría',
+  availability: 'Disponible para roles Full Stack | Senior | Backend & Consultoría',
   phone: '+58 412-9609814',
   phoneHref: 'tel:+584129609814',
   email: 'elerivero07@gmail.com',
